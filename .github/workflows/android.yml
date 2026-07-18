@@ -21,6 +21,13 @@ jobs:
         distribution: 'zulu'
         java-version: '21'
 
+    - name: Download Valid Gradle Wrapper
+      run: |
+        cd gradle/wrapper
+        rm -f gradle-wrapper.jar
+        curl -LO https://raw.githubusercontent.com/gradle/gradle/v9.3.1/gradle/wrapper/gradle-wrapper.jar
+        cd ../..
+
     - name: Setup Gradle
       uses: gradle/actions/setup-gradle@v4
       with:
